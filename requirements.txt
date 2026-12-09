@@ -1,11 +1,11 @@
-fastapi>=0.115,<1
+fastapi>=0.115,<1 # to build the api server
 uvicorn[standard]>=0.30,<1 # to launch fast api server
-python-multipart>=0.0.9
+python-multipart>=0.0.9 # to handle file uploads
 python-dotenv>=1,<2
-pydantic-settings>=2,<3
+pydantic-settings>=2,<3 # to manage centrtalized configuration
 langgraph>=0.3,<2
 langchain-openai>=0.3,<2
-pinecone>=6,<9
+pinecone>=6,<9 # need for vector database
 tavily-python>=0.5,<1
 pymupdf>=1.24,<2
 certifi>=2024
