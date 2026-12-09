@@ -51,10 +51,10 @@ def inspect_image(data):
     return result.choices[0].message.content or ''
 
 
-# This function serves the home page of the application. It returns the contents of the 'index.html' file located in the 'templates' directory as an HTML response. 
+# This function serves the home page of the application from the 'template' directory.
 @app.get('/',response_class=HTMLResponse)
 def home():
-    return (ROOT/'templates'/'index.html').read_text(encoding='utf-8')
+    return (ROOT/'template'/'index.html').read_text(encoding='utf-8')
 
 # This endpoint provides a health check for the API. It returns a JSON response indicating the status of the API ('ok'), whether the OpenAI and Pinecone API keys are configured, and whether the Tavily API key is configured. This can be used to verify that the necessary API keys are set in the environment variables and that the API is operational.
 @app.get('/api/health')

@@ -19,7 +19,7 @@ add  .env
 
 python ingest.py --pdf data/medical_book.pdf
 
-uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
 macOS/Linux: `python3 -m venv .venv && source .venv/bin/activate`, then install and run the same commands.
@@ -32,12 +32,12 @@ Open **http://127.0.0.1:8000**. API documentation: **http://127.0.0.1:8000/docs*
 - `app/agent.py` — LangGraph retrieve → route → Tavily (when needed) → answer
 - `app/main.py` — FastAPI, multimodal image observations, Whisper and TTS endpoints
 - `ingest.py` — chunk and embed every readable PDF page
-- `templates/index.html` — UI
+- `template/index.html` — UI
 - `static/style.css`, `static/app.js` — styles and browser controls
 - `data/medical_book.pdf` — user-supplied reference PDF
 
 ## Troubleshooting
-- **Connecting / checking**: run `uvicorn` and open `/api/health` first. Check browser console and backend terminal.
+- **Connecting / checking**: run `python -m uvicorn` and open `/api/health` first. Check browser console and backend terminal.
 - **401**: if `API_TOKEN` is configured, enter it in the UI's API access section. Do not expose this token in a public browser deployment.
 - **502**: inspect backend terminal; verify OpenAI/Pinecone keys, Pinecone service availability, embedding dimension and SSL certificate.
 - **Camera/microphone**: browser permissions and localhost or HTTPS required.
